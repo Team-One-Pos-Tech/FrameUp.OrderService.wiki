@@ -1,0 +1,23 @@
+# Event Storming
+
+The image represents the final result of an **Event Storming** session for the FrameUp project, divided into three main areas: **User**, **Order**, and **Processing**. Each area contains events, commands, and well-defined rules, illustrating the complete system workflow.  
+
+![image](https://github.com/user-attachments/assets/a05674e9-b6fa-4909-907c-30bad5d676ce)
+
+
+1. **User:**  
+   - Represents initial interactions, such as login/authentication and video uploads.  
+   - Includes validations for authentication and actions that initiate the processing.  
+   - Events and commands related to the interface and direct user actions are highlighted.  
+
+2. **Order:**  
+   - Acts as the intermediary to manage and track the status of requests.  
+   - Contains events that register status changes, such as "processing" or "completed."  
+   - Business rules, like notifications in case of failures, are applied here.  
+
+3. **Processing:**  
+   - Focuses on the technical stages of video handling.  
+   - Covers actions like image extraction, .zip file generation, and making the file available for download.  
+   - Includes events to handle errors and finalize the processing.  
+
+The diagram details the dependencies and information flow between the modules, emphasizing a scalable and event-driven system.  
