@@ -21,3 +21,5 @@ The image represents the final result of an **Event Storming** session for the F
    - Includes events to handle errors and finalize the processing.  
 
 The diagram details the dependencies and information flow between the modules, emphasizing a scalable and event-driven system.  
+
+Access all process of Event Storming [here](https://miro.com/app/board/uXjVKUq0krI=/?moveToWidget=3458764615878341673&cot=10)
