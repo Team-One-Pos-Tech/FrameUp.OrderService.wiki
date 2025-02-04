@@ -9,7 +9,7 @@ FrameUp has evolved into a robust and feature-rich platform, addressing critical
 - **Scalability for High Demand:** FrameUp ensures no request is lost, even during peak usage, maintaining reliability under heavy workloads.  
 - **Secure Access:** The platform is protected by a user authentication system requiring both a username and password, safeguarding user data and resources.  
 - **Video Status Tracking:** Users can easily monitor the progress of their video processing through a dedicated status listing interface.  
-- **Error Notifications:** In case of processing errors, the system promptly notifies users via email or other communication channels, ensuring transparency and a seamless experience.  
+- **Notifications:** In case of processing errors, the system promptly notifies users via email or other communication channels, ensuring transparency and a seamless experience.  
 - **Logged-in User Area:** Users can update their profile information, including password and communication preferences (e.g., email notifications).  
 
 These features demonstrate FrameUp's commitment to delivering a secure, scalable, and user-friendly solution for video-to-image processing.
