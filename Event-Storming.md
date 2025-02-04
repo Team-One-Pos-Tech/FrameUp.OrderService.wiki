@@ -2,8 +2,7 @@
 
 The image represents the final result of an **Event Storming** session for the FrameUp project, divided into three main areas: **User**, **Order**, and **Processing**. Each area contains events, commands, and well-defined rules, illustrating the complete system workflow.  
 
-![image](https://github.com/user-attachments/assets/a05674e9-b6fa-4909-907c-30bad5d676ce)
-
+![Grupo 1 - Pos Tech - Frame 1](https://github.com/user-attachments/assets/cc5aef3d-9b9e-4b3a-9a93-6aa72a431da0)
 
 1. **User:**  
    - Represents initial interactions, such as login/authentication and video uploads.  
