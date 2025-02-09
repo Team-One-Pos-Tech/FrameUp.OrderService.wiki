@@ -1,72 +1,70 @@
-**Documentação Técnica da Arquitetura da Aplicação**
+**Technical Documentation of the Application Architecture**
 
-### Contexto Geral
-Esta documentação descreve a arquitetura de uma aplicação distribuída que opera em um ambiente multi-cloud, com serviços implantados principalmente no Azure Cloud e integrações externas com MinIO Cloud e Mail Cloud. O objetivo principal é detalhar os componentes, suas funções e as interações entre eles.
-
+### General Context
+This documentation describes the architecture of a distributed application operating in a multi-cloud environment, with services primarily deployed on Azure Cloud and external integrations with MinIO Cloud and Mail Cloud. The main goal is to detail the components, their functions, and the interactions between them.
 
 ![Grupo 1 - Pos Tech - Architecture](https://github.com/user-attachments/assets/712875ed-59e9-423a-83ab-4bf3115f8d61)
 
-
-### Componentes da Arquitetura
+### Architecture Components
 
 #### **Azure Cloud**
-A aplicação está hospedada em um ambiente de nuvem Azure com os seguintes componentes principais:
+The application is hosted in an Azure cloud environment with the following main components:
 
 1. **Virtual Private Cloud (VPC)**:
-   - Hospeda os serviços internos da aplicação.
-   - Garante comunicação segura entre os componentes.
+   - Hosts the internal services of the application.
+   - Ensures secure communication between components.
 
 2. **Load Balancer**:
-   - Responsável por distribuir requisições entre os serviços internos (Order, Identity e Process).
-   - Fornece alta disponibilidade e escalabilidade.
+   - Responsible for distributing requests among internal services (Order, Identity, and Process).
+   - Provides high availability and scalability.
 
-3. **Serviços**:
+3. **Services**:
    - **Order Service**:
-     - Gerencia pedidos da aplicação.
-     - Comunica-se com o RabbitMQ para processamento de mensagens.
+     - Manages application orders.
+     - Communicates with RabbitMQ for message processing.
    - **Identity Service**:
-     - Responsável pela autenticação e autorização dos usuários.
-     - Também utiliza o RabbitMQ para notificações e eventos.
+     - Responsible for user authentication and authorization.
+     - Also utilizes RabbitMQ for notifications and events.
    - **Process Service**:
-     - Executa tarefas internas relacionadas ao processamento de dados e integrações externas.
+     - Executes internal tasks related to data processing and external integrations.
 
 4. **RabbitMQ**:
-   - Middleware de mensagens usado para comunicação assíncrona entre os serviços.
-   - Os volumes do RabbitMQ estão armazenados dentro do VPC para garantir persistência de dados.
+   - Message middleware used for asynchronous communication between services.
+   - RabbitMQ volumes are stored within the VPC to ensure data persistence.
 
 5. **Database**:
-   - Banco de dados relacional para armazenamento de informações da aplicação.
-   - Possui volume dedicado para armazenamento persistente.
+   - Relational database for storing application information.
+   - Has a dedicated volume for persistent storage.
 
 6. **VPC Gateway**:
-   - Facilita a comunicação segura entre o VPC no Azure Cloud e os serviços externos no MinIO Cloud e Mail Cloud.
+   - Facilitates secure communication between the VPC in Azure Cloud and external services in MinIO Cloud and Mail Cloud.
 
 #### **MinIO Cloud**
 1. **MinIO Bucket Service**:
-   - Utilizado para armazenar objetos e arquivos, como logs, imagens e backups.
-   - Integrado ao VPC através do gateway para comunicação eficiente.
+   - Used to store objects and files, such as logs, images, and backups.
+   - Integrated with the VPC through the gateway for efficient communication.
 
 #### **Mail Cloud**
 1. **Mail Service**:
-   - Responsável por enviar e-mails transacionais e de notificação.
-   - Integrado ao VPC via RabbitMQ e o VPC Gateway para envio de mensagens.
+   - Responsible for sending transactional and notification emails.
+   - Integrated with the VPC via RabbitMQ and the VPC Gateway for message processing.
 
-### Fluxo de Dados
-1. O **Load Balancer** distribui requisições para os serviços (Order, Identity e Process).
-2. Os serviços utilizam o **RabbitMQ** para comunicação assíncrona, garantindo que eventos e mensagens sejam processados independentemente.
-3. O **Order Service** e o **Process Service** realizam operações que dependem de dados armazenados no **Database**.
-4. Dados e arquivos gerados pelos serviços são armazenados no **MinIO Bucket Service**.
-5. Notificações e e-mails transacionais são enviados pelo **Mail Service**, integrado ao RabbitMQ para processamento de mensagens relacionadas a eventos de comunicação.
+### Data Flow
+1. The **Load Balancer** distributes requests to the services (Order, Identity, and Process).
+2. The services use **RabbitMQ** for asynchronous communication, ensuring that events and messages are processed independently.
+3. The **Order Service** and **Process Service** perform operations that rely on data stored in the **Database**.
+4. Data and files generated by the services are stored in the **MinIO Bucket Service**.
+5. Notifications and transactional emails are sent by the **Mail Service**, integrated with RabbitMQ for processing communication-related events.
 
-### Integrações Externas
-- **MinIO Cloud**: Oferece armazenamento de objetos acessado pelo VPC.
-- **Mail Cloud**: Garante comunicação externa por e-mail.
+### External Integrations
+- **MinIO Cloud**: Offers object storage accessed by the VPC.
+- **Mail Cloud**: Ensures external communication via email.
 
-### Padrões de Arquitetura
-- **Alta Disponibilidade**: Implementada através do Load Balancer e da escalabilidade horizontal dos serviços.
-- **Resiliência**: Uso de RabbitMQ para desacoplar componentes e garantir robustez na troca de mensagens.
-- **Segurança**: O VPC isola os componentes internos, enquanto o VPC Gateway gerencia comunicação segura com serviços externos.
+### Architectural Patterns
+- **High Availability**: Implemented through the Load Balancer and horizontal scalability of services.
+- **Resilience**: Use of RabbitMQ to decouple components and ensure robustness in message exchange.
+- **Security**: The VPC isolates internal components, while the VPC Gateway manages secure communication with external services.
 
-### Considerações Finais
-Esta arquitetura foi projetada para suportar aplicações de alta demanda, aproveitando recursos da nuvem para escalabilidade, segurança e integração. A utilização de serviços como RabbitMQ e o VPC Gateway reforçam a modularidade e manutenção da solução.
+### Final Considerations
+This architecture was designed to support high-demand applications, leveraging cloud resources for scalability, security, and integration. The use of services like RabbitMQ and the VPC Gateway reinforces the solution's modularity and maintainability.
 
