@@ -34,3 +34,10 @@ IdentityService is a .NET service designed to manage client for a Snack Hub rest
 [IdentityService Swagger UI](http://20.242.144.191:5001/swagger/index.html)
 
 [IdentityService Repository Here](https://github.com/Team-One-Pos-Tech/IdentityService)
+
+## FrameUp Web App
+The FrameUp Web App is an Angular-based application designed to serve as the primary client interface for FrameUp. Its main objective is to deliver an intuitive and engaging user experience, ensuring seamless interaction for FrameUp users.
+
+[FrameUp Web App UI](http://frameup.avh8hkefa0cjbsf8.eastus.azurecontainer.io/)
+
+[FrameUp Web App Repository Here](https://github.com/Team-One-Pos-Tech/FrameUp.webapp)
