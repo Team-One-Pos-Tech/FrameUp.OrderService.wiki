@@ -13,3 +13,24 @@ FrameUp has evolved into a robust and feature-rich platform, addressing critical
 - **Logged-in User Area:** Users can update their profile information, including password and communication preferences (e.g., email notifications).  
 
 These features demonstrate FrameUp's commitment to delivering a secure, scalable, and user-friendly solution for video-to-image processing.
+
+
+# Services
+## Order Service
+FrameUp.OrderService is a comprehensive project designed to handle the processing of video orders efficiently and effectively. The project leverages the latest technologies and adheres to best practices to ensure high performance, scalability, and maintainability.
+
+[Order Service Swagger UI](http://48.216.187.82:5003/swagger/index.html)
+
+[Order Service Repository Here](https://github.com/Team-One-Pos-Tech/FrameUp.OrderService)
+
+## Processing Service
+The Processing Service is designed to process a video and extract thumbnails based on a given parameters. The video should be previously stored at a Bucket/BlobStorage and it expected to be done by FrameUp.OrderService
+
+[Processing Service Repository Here](https://github.com/Team-One-Pos-Tech/FrameUp.ProcessService)
+
+## IdentityService
+IdentityService is a .NET service designed to manage client for a Snack Hub restaurant and Framup. This project includes an API, database context, and behavior tests to ensure the functionality of the system.
+
+[IdentityService Swagger UI](http://20.242.144.191:5001/swagger/index.html)
+
+[IdentityService Repository Here](https://github.com/Team-One-Pos-Tech/IdentityService)
